@@ -1,0 +1,831 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Тестовое задание · PM в команду MX · Виктория Мамаева</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/white.css" id="theme">
+
+  <link rel="stylesheet" href="css/cian-theme.css?v=2">
+  <link rel="stylesheet" href="css/components.css?v=2">
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+
+      <!-- 0: Титульный слайд -->
+      <section class="slide-dark slide-cover" data-background-color="#001A3D">
+        <div class="cover-grid-bg"></div>
+        <div class="cover-content">
+          <h1 class="cover-title">
+            Тестовое задание · <em class="serif-italic">продакт МХ</em>
+          </h1>
+          <div class="cover-name">Виктория Мамаева</div>
+        </div>
+      </section>
+
+      <!-- 1: Адженда встречи -->
+      <section class="slide-light questions-slide">
+        <div class="slide-header">
+          <h2 class="slide-title">Адженда встречи</h2>
+        </div>
+        <div class="roadmap-grid">
+          <a href="#/2" class="roadmap-card">
+            <div class="roadmap-head">
+              <div class="roadmap-num">01</div>
+              <h3 class="roadmap-title">Ловушка ПИК на главной</h3>
+            </div>
+            <ul class="roadmap-points">
+              <li>Подход и риски</li>
+              <li>Дерево метрик</li>
+              <li>CPL vs CPM</li>
+            </ul>
+          </a>
+          <a href="#/9" class="roadmap-card">
+            <div class="roadmap-head">
+              <div class="roadmap-num">02</div>
+              <h3 class="roadmap-title">Планирование квартала</h3>
+            </div>
+            <ul class="roadmap-points">
+              <li>Цели платформы MX</li>
+              <li>Свимлайны 50/30/10/10</li>
+              <li>Распределение задач</li>
+            </ul>
+          </a>
+        </div>
+      </section>
+
+      <!-- 2: Кейс 1 — титул -->
+      <section class="slide-dark slide-divider" data-background-color="#001A3D">
+        <div class="cover-grid-bg"></div>
+        <div class="divider-content">
+          <div class="divider-num">01</div>
+          <div class="divider-label">Кейс</div>
+          <h2 class="divider-title">Ловушка ПИК на главной</h2>
+        </div>
+      </section>
+
+      <!-- 3: Кейс 1 — вводные от стейкхолдеров -->
+      <section class="slide-light compare-slide">
+        <div class="slide-header">
+          <h2 class="slide-title">Вводные</h2>
+        </div>
+        <div class="context-grid">
+          <div class="context-card">
+            <div class="context-card-label">Заказчик</div>
+            <div class="context-card-value">Вертикаль продажи квартир</div>
+            <div class="context-card-desc">Хочет разместить рекламу ПИК на главной для всех пользователей</div>
+          </div>
+          <div class="context-card">
+            <div class="context-card-label">Цели</div>
+            <div class="context-card-value">Рост выручки и воронки</div>
+            <div class="context-card-desc">Цель компании и вертикали — рост выручки, цель МХ — дополнительно рост воронки компании</div>
+          </div>
+          <div class="context-card">
+            <div class="context-card-label">Модель выручки</div>
+            <div class="context-card-value">CPL <span class="muted">или</span> CPM</div>
+          </div>
+          <div class="context-card">
+            <div class="context-card-label">Дедлайн</div>
+            <div class="context-card-value">Как можно быстрее</div>
+          </div>
+          <div class="context-card">
+            <div class="context-card-label">Прошлые запуски</div>
+            <div class="context-card-value">Другие ловушки уже работают</div>
+            <div class="context-card-desc">Ожидаем схожий результат</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4: Кейс 1 — пять шагов -->
+      <section class="slide-light approach-slide" data-auto-animate>
+        <div class="slide-header">
+          <h2 class="slide-title">Общий подход <em class="serif-italic">к задаче</em></h2>
+        </div>
+        <div class="steps-grid-2row">
+          <div class="steps-row">
+            <div class="step-node" data-id="step1">
+              <div class="step-num">01</div>
+              <div class="step-title">Собрать вводные</div>
+              <div class="step-desc">Провести бизнес-груминг и совместно сформировать задачу</div>
+            </div>
+            <div class="step-connector"></div>
+            <div class="step-node" data-id="step2">
+              <div class="step-num">02</div>
+              <div class="step-title">Оценить эффект</div>
+              <div class="step-desc">Определить ценность и влияние задачи на выручку или затраты компании</div>
+            </div>
+            <div class="step-connector"></div>
+            <div class="step-node" data-id="step3">
+              <div class="step-num">03</div>
+              <div class="step-title">Приоритизировать</div>
+              <div class="step-desc">Согласно правилам приоритизации в платформе МХ</div>
+            </div>
+          </div>
+          <div class="steps-row">
+            <div class="step-node" data-id="step4">
+              <div class="step-num">04</div>
+              <div class="step-title">Продуктовая проработка задачи</div>
+              <div class="step-desc">При необходимости</div>
+            </div>
+            <div class="step-connector"></div>
+            <div class="step-node" data-id="step5">
+              <div class="step-num">05</div>
+              <div class="step-title">Запустить MVP</div>
+              <div class="step-desc">Проанализировать результаты</div>
+            </div>
+            <div class="step-connector"></div>
+            <div class="step-node step-node-accent" data-id="step6">
+              <div class="step-num">06</div>
+              <div class="step-title">Итерации</div>
+              <div class="step-desc">Гипотезы → итерации</div>
+            </div>
+          </div>
+        </div>
+        <div class="callout-box fragment fade-up" data-fragment-index="1">
+          <span class="callout-label">Целевое решение: Селф-сервис для ловушек</span>
+          <span class="callout-text">Если селф-сервиса нет — текущая задача идёт в разработку, а параллельно в проработку продакту добавляется задача на создание платформенного решения для запуска ловушек любой вертикалью</span>
+        </div>
+      </section>
+
+      <!-- 5: Кейс 1 — что я спрошу у вертикали -->
+      <section class="slide-light questions-slide">
+        <div class="slide-header">
+          <h2 class="slide-title">Вопросы к вертикали</h2>
+        </div>
+        <div class="questions-grid">
+          <div class="question-card">
+            <div class="question-title">Бизнес-цель</div>
+            <div class="question-items">
+              <div class="question-item"><span class="question-arrow">→</span> Какую проблему решаем (5 Why) и почему именно сейчас?</div>
+              <div class="question-item"><span class="question-arrow">→</span> Что будет, если не сделаем?</div>
+            </div>
+          </div>
+          <div class="question-card">
+            <div class="question-title">Ожидаемый результат</div>
+            <div class="question-items">
+              <div class="question-item"><span class="question-arrow">→</span> Какой результат ожидаем в деньгах?</div>
+              <div class="question-item"><span class="question-arrow">→</span> Как он помогает целям компании, МХ, вертикали?</div>
+            </div>
+          </div>
+          <div class="question-card">
+            <div class="question-title">Целевая аудитория</div>
+            <div class="question-items">
+              <div class="question-item"><span class="question-arrow">→</span> Какие сегменты пользователей являются ЦА?</div>
+              <div class="question-item"><span class="question-arrow">→</span> Какие у них проблемы?</div>
+              <div class="question-item"><span class="question-arrow">→</span> Почему ловушка сработает?</div>
+            </div>
+          </div>
+          <div class="question-card">
+            <div class="question-title">Обязательства</div>
+            <div class="question-items">
+              <div class="question-item"><span class="question-arrow">→</span> Какие есть внешние обязательства — дедлайн, другие требования?</div>
+            </div>
+          </div>
+          <div class="question-card">
+            <div class="question-title">Смежные команды</div>
+            <div class="question-items">
+              <div class="question-item"><span class="question-arrow">→</span> Потребуется ли участие юристов, других команд?</div>
+              <div class="question-item"><span class="question-arrow">→</span> Когда их задачи будут готовы?</div>
+            </div>
+          </div>
+          <div class="question-card">
+            <div class="question-title">Альтернативы</div>
+            <div class="question-items">
+              <div class="question-item"><span class="question-arrow">→</span> Почему ловушки, а не другой формат?</div>
+              <div class="question-item"><span class="question-arrow">→</span> Какие есть наработки для переиспользования?</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6: Кейс 1 — риски -->
+      <section class="slide-light">
+        <div class="slide-header">
+          <h2 class="slide-title">Темы и риски <em class="serif-italic">для обсуждения</em></h2>
+        </div>
+        <div class="risks-stack">
+          <div class="risk-row" style="position:relative;">
+            <div class="risk-key-overlay fragment fade-in"></div>
+            <div class="risk-num">01</div>
+            <div class="risk-content">
+              <div class="risk-title">Каннибализация трафика <span class="risk-flag">⚡ ключевой</span></div>
+              <div class="risk-desc">Ловушка ПИК может перехватывать пользователей до входа в воронку поиска или забирать место другой ловушки. Нужно оценить, какую альтернативную выручку компания получила бы в этих случаях и убедиться, что ПИК принесёт не меньше</div>
+            </div>
+            <div class="risk-tag">Выручка</div>
+          </div>
+          <div class="risk-row">
+            <div class="risk-num">02</div>
+            <div class="risk-content">
+              <div class="risk-title">Кому показывать ловушку</div>
+              <div class="risk-desc">Почему решили показывать всем?<br>Более релевантно таргетировать только на тех, у кого есть интерес к ПИКу, чтобы получить хорошее качество контакта (особенно важно для CPL модели монетизации). Важно обсудить со стейкхолдером причины и цели</div>
+            </div>
+            <div class="risk-tag">Таргетинг</div>
+          </div>
+          <div class="risk-row">
+            <div class="risk-num">03</div>
+            <div class="risk-content">
+              <div class="risk-title">Где показывать ловушку</div>
+              <div class="risk-desc">Почему появилось ограничение «показывать именно на главной»?<br>Полезно показывать не только на главной, но и на релевантных страницах: результаты поиска, «Вы смотрели» и выстроить схему показов, где ловушки «догоняют» пользователя внутри продукта</div>
+            </div>
+            <div class="risk-tag">Охват</div>
+          </div>
+          <div class="risk-row">
+            <div class="risk-num">04</div>
+            <div class="risk-content">
+              <div class="risk-title">Согласованность с аналитикой и юристами</div>
+              <div class="risk-desc">Сможем ли построить воронку после запуска? Нет ли юридических ограничений?</div>
+            </div>
+            <div class="risk-tag">Compliance</div>
+          </div>
+          <div class="risk-row">
+            <div class="risk-num">05</div>
+            <div class="risk-content">
+              <div class="risk-title">Персонализация CTA</div>
+              <div class="risk-desc">Подстраивать CTA под подсегменты пользователей, исходя из их проблем и задач</div>
+            </div>
+            <div class="risk-tag">UX</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7: Кейс 1 — CPL vs CPM -->
+      <section class="slide-light compare-slide">
+        <div class="slide-header">
+          <h2 class="slide-title">Оцениваем эффективность: CPL vs. CPM</h2>
+        </div>
+        <div class="compare-grid">
+          <div class="compare-col compare-col-cpl">
+            <div class="compare-header">
+              <div class="compare-tag">CPL</div>
+              <div class="compare-name">Оплата за лид</div>
+            </div>
+            <div class="compare-formula">
+              Выручка = <span class="formula-var">кол-во лидов</span> × <span class="formula-var formula-var-muted">стоимость лида</span>
+              <div class="formula-note-inline">Синим выделено то, на что влияет МХ-платформа</div>
+            </div>
+            <div class="compare-metrics">
+              <div class="compare-metric">
+                <span class="m-side">Бизнес</span>
+                <div class="metric-items">
+                  <div class="metric-item"><span class="metric-arrow">→</span> ROI, выручка, альтернативная стоимость ловушки</div>
+                  <div class="metric-item"><span class="metric-arrow">→</span> Влияние на долгосрочные отношения с ПИКом</div>
+                </div>
+              </div>
+              <div class="compare-metric">
+                <span class="m-side">MX</span>
+                <div class="metric-items">
+                  <div class="metric-item"><span class="metric-arrow">→</span> МХ влияет на кол-во лидов через таргетинг, логику показа и качество воронки</div>
+                  <div class="metric-item"><span class="metric-arrow">→</span> Сквозная воронка: показы → клики → переходы → заявки → покупки</div>
+                </div>
+              </div>
+              <div class="compare-metric">
+                <span class="m-side">Стейкхолдеры</span>
+                <div class="metric-items">
+                  <div class="metric-item"><span class="metric-arrow">→</span> Time-to-market, сложность размещения и аналитики</div>
+                </div>
+              </div>
+              <div class="compare-metric">
+                <span class="m-side">Пользователи</span>
+                <div class="metric-items">
+                  <div class="metric-item"><span class="metric-arrow">→</span> Сквозная воронка</div>
+                  <div class="metric-item"><span class="metric-arrow">→</span> Доля пользователей, скрывших ловушку</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="compare-col compare-col-cpm">
+            <div class="compare-header">
+              <div class="compare-tag">CPM</div>
+              <div class="compare-name">Оплата за 1 тыс. показов</div>
+            </div>
+            <div class="compare-formula">
+              Выручка = <span class="formula-var formula-var-muted">CPM</span> × <span class="formula-var">тыс. показов</span>
+            </div>
+            <div class="compare-metrics">
+              <div class="compare-metric">
+                <span class="m-side">Бизнес</span>
+                <div class="metric-items">
+                  <div class="metric-item"><span class="metric-arrow">→</span> ROI, выручка, альтернативная стоимость</div>
+                  <div class="metric-item"><span class="metric-arrow">→</span> Влияние на долгосрочные отношения с ПИКом</div>
+                </div>
+              </div>
+              <div class="compare-metric">
+                <span class="m-side">MX</span>
+                <div class="metric-items">
+                  <div class="metric-item"><span class="metric-arrow">→</span> МХ влияет на тыс. показов через объём трафика, частоту и правила показа</div>
+                  <div class="metric-item"><span class="metric-arrow">→</span> Доля показов без клика, сквозная воронка</div>
+                </div>
+              </div>
+              <div class="compare-metric">
+                <span class="m-side">Стейкхолдеры</span>
+                <div class="metric-items">
+                  <div class="metric-item"><span class="metric-arrow">→</span> Time-to-market, сложность размещения и аналитики</div>
+                </div>
+              </div>
+              <div class="compare-metric">
+                <span class="m-side">Пользователи</span>
+                <div class="metric-items">
+                  <div class="metric-item"><span class="metric-arrow">→</span> Сквозная воронка</div>
+                  <div class="metric-item"><span class="metric-arrow">→</span> Воронка менее критична для выручки, но важна для понимания качества</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="model-choice-box fragment fade-up" data-fragment-index="1">
+          <div class="model-choice-header">
+            <div class="model-choice-title">Какую модель выбрать?</div>
+          </div>
+          <div class="model-choice-items">
+            <div class="model-choice-item">
+              <div class="model-choice-num">01</div>
+              <div class="model-choice-text">По модели CPL при хорошем качестве таргетирования Ловушки, скорее всего, мы заработаем больше, чем по CPM. Если достаточно данных и функционала, чтобы выявить сегменты, тогда нужно выбрать CPL. Если недостаточно, выбрать CPM, накопить данных и перейти к CPL.</div>
+            </div>
+            <div class="model-choice-item">
+              <div class="model-choice-num">02</div>
+              <div class="model-choice-text">Как замерить качество сегментов: смоделировать воронку Ловушки на основе наших данных и конверсии в покупку по прошлым экспериментам и оценить, сколько лидов получится, сколько выручки заработаем. Сравнить это с выручкой от CPM-модели при тех же вводных.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8: Кейс 1 — финальный слайд, порядок действий -->
+      <section class="slide-dark summary-slide" data-background-color="#001A3D">
+        <div class="cover-grid-bg"></div>
+        <div class="ask-content">
+          <h2 class="summary-title">Саммари</h2>
+          <div class="ask-list">
+            <div class="ask-item">
+              <div class="ask-num">01</div>
+              <div class="ask-text">
+                По вводным задача приходит не в первый раз и является стандартной задачей, поэтому используем простой путь: оцениваем эффект и если с точки зрения бизнеса принимаем его, проясняем и берем задачу в проработку
+              </div>
+            </div>
+            <div class="ask-item">
+              <div class="ask-num">02</div>
+              <div class="ask-text">
+                Если есть селф-сервис функционал для запуска Ловушек, даем его заказчику и помогаем настроить при необходимости. Если нет селф-сервиса, создаем и приоритизируем задачу в платформенные задачи команды МХ
+              </div>
+            </div>
+            <div class="ask-item">
+              <div class="ask-num">03</div>
+              <div class="ask-text">
+                Через 1-2 недели после запуска смотрим на результаты Ловушки, корректируем параметры, если необходимо
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9: Кейс 2 — титул -->
+      <section class="slide-dark slide-divider" data-background-color="#001A3D">
+        <div class="cover-grid-bg"></div>
+        <div class="divider-content">
+          <div class="divider-num">02</div>
+          <h2 class="divider-title">Планирование <em class="serif-italic">квартала</em></h2>
+        </div>
+      </section>
+
+      <!-- 10: Кейс 2 — четыре задачи все разные -->
+      <section class="slide-light stakeholder-input-slide">
+        <div class="slide-header">
+          <h2 class="slide-title">Вводные</h2>
+        </div>
+        <div class="stakeholder-section">
+          <div class="section-subtitle"><span class="section-subtitle-text">Задачи</span></div>
+          <div class="tasks-preview">
+            <div class="task-preview-card">
+              <div class="task-preview-name">Добавить кросс-ссылки для SEO</div>
+              <div class="task-preview-meta">Цель: привлечь больше аудитории из SEO канала</div>
+              <div class="task-preview-meta">Нет жёсткого дедлайна, зависимостей нет</div>
+              <div class="task-preview-owner">SEO-маркетологи</div>
+            </div>
+            <div class="task-preview-card">
+              <div class="task-preview-name">Запустить акцию «500 тыс. руб.»</div>
+              <div class="task-preview-meta">Цель: увеличить выручку вертикали на Х рублей</div>
+              <div class="task-preview-meta">Имеет жёсткий дедлайн, зависимостей нет</div>
+              <div class="task-preview-owner">Вертикаль продажи квартир</div>
+            </div>
+            <div class="task-preview-card">
+              <div class="task-preview-name">Создать систему спам-нагрузки</div>
+              <div class="task-preview-meta">Цель: снизить отток базы, оркестрировать коммуникации</div>
+              <div class="task-preview-meta">Нет жёсткого дедлайна, зависимостей нет</div>
+              <div class="task-preview-owner">Руководитель направления</div>
+            </div>
+            <div class="task-preview-card">
+              <div class="task-preview-name">Техдолг CRM</div>
+              <div class="task-preview-meta">«Некрасивый код», не создаёт рисков</div>
+              <div class="task-preview-meta">Нет жёсткого дедлайна, зависимостей нет</div>
+              <div class="task-preview-owner">Разработчики</div>
+            </div>
+          </div>
+        </div>
+        <div class="stakeholder-section stakeholder-section-compact" style="margin-top: 4vh;">
+          <div class="section-subtitle"><span class="section-subtitle-text">Ресурсы</span></div>
+          <div style="font-size: 1em; color: var(--text-body); padding: 0.4em 0;">
+            Допущение для кейса: ресурс команды на квартал равен 100 человеко-часов
+          </div>
+        </div>
+        <div class="stakeholder-section stakeholder-section-compact" style="margin-top: 4vh;">
+          <div class="section-subtitle"><span class="section-subtitle-text">Структура решения</span></div>
+          <div class="solution-structure-list">
+            <div class="solution-structure-item"><span class="solution-structure-num">→</span>Общий подход к приоритизации задач на квартал</div>
+            <div class="solution-structure-item"><span class="solution-structure-num">→</span>Приоритизация задач кейса</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 11: Кейс 2 — платформа МХ это два рычага -->
+      <section class="slide-light" style="justify-content: center;">
+        <div class="slide-header">
+          <h2 class="slide-title">Платформа MX — <em class="serif-italic">это два рычага</em></h2>
+        </div>
+        <div class="goals-split">
+          <div class="goal-col">
+            <div class="goal-num">01</div>
+            <div class="goal-name">Снижать затраты на привлечение (САС)</div>
+            <div class="goal-desc">за счёт создания единых решений для всех вертикалей</div>
+            <div class="goal-metrics">
+              <div class="goal-metric-block">
+                <div class="gm-label">Бизнес-метрики</div>
+                <div class="gm-value"><span class="gm-item">Затраты на привлечение, удержание, реактивацию</span><span class="gm-item">САС по вертикалям</span><span class="gm-item">Экономия за счет платформы</span></div>
+              </div>
+              <div class="goal-metric-block">
+                <div class="gm-label">Продуктовые</div>
+                <div class="gm-value"><span class="gm-item">Кол-во лидов в динамике</span><span class="gm-item">Конверсия в целевое действие</span><span class="gm-item">T2market</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="goal-col">
+            <div class="goal-num">02</div>
+            <div class="goal-name">Увеличивать выручку компании</div>
+            <div class="goal-desc">за счёт улучшения маркетинговых метрик вертикалей</div>
+            <div class="goal-metrics">
+              <div class="goal-metric-block">
+                <div class="gm-label">Бизнес-метрики</div>
+                <div class="gm-value"><span class="gm-item">Выручка, атрибуцированная к платформе МХ</span><span class="gm-item">Инкрементальная выручка</span></div>
+              </div>
+              <div class="goal-metric-block">
+                <div class="gm-label">Продуктовые</div>
+                <div class="gm-value">
+                  <span class="gm-item">Динамика доступной для коммуникации аудитории</span>
+                  <span class="gm-item">Конверсия в целевое действие</span>
+                  <span class="gm-item">Коэффициент спам-нагрузки</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 12: Кейс 2 — вывод по фокусам -->
+      <section class="slide-light" style="justify-content: center;">
+        <div class="slide-header">
+          <h2 class="slide-title">Из этого следуют <em class="serif-italic">4 фокуса в задачах платформы</em></h2>
+        </div>
+        <div class="risks-stack risks-stack-light">
+          <div class="risk-row">
+            <div class="risk-num">01</div>
+            <div class="risk-content">
+              <div class="risk-title">Команда должна делать платформенные задачи в качестве основной загрузки</div>
+            </div>
+            <div class="risk-tag">Платформа</div>
+          </div>
+          <div class="risk-row">
+            <div class="risk-num">02</div>
+            <div class="risk-content">
+              <div class="risk-title">Иметь небольшой буфер на единичные задачи вертикалей, но сводить такие задачи к минимуму</div>
+            </div>
+            <div class="risk-tag">Бизнес</div>
+          </div>
+          <div class="risk-row">
+            <div class="risk-num">03</div>
+            <div class="risk-content">
+              <div class="risk-title">Команда должна следить за техническими метриками платформы, т.к. их просадка несёт сильные риски в виде потери выручки</div>
+            </div>
+            <div class="risk-tag">Техдолг</div>
+          </div>
+          <div class="risk-row">
+            <div class="risk-num">04</div>
+            <div class="risk-content">
+              <div class="risk-title">При этом нужно регулярно заниматься дискавери и проверкой гипотез роста, чтобы влиять на увеличение выручки как самостоятельный продукт</div>
+            </div>
+            <div class="risk-tag">Дискавери</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 13: Кейс 2 — свимлайны с фиксированной долей -->
+      <section class="slide-light" data-auto-animate>
+        <div class="slide-header">
+          <h2 class="slide-title">Свимлайны <em class="serif-italic">с фиксированной долей</em></h2>
+        </div>
+        <div class="swimlane-table">
+          <div class="swt-head">
+            <div class="swt-cell swt-col-pct">Доля</div>
+            <div class="swt-cell swt-col-name">Стрим</div>
+            <div class="swt-cell swt-col-platform">Платформенное решение</div>
+            <div class="swt-cell swt-col-profit">Вклад в выручку</div>
+            <div class="swt-cell swt-col-horizon">Горизонт эффекта</div>
+            <div class="swt-cell swt-col-metric">Целевая метрика</div>
+          </div>
+          <div class="swt-row">
+            <div class="swt-cell swt-col-pct swt-pct swt-pct-platform">50%</div>
+            <div class="swt-cell swt-col-name swt-stream">Платформенные</div>
+            <div class="swt-cell swt-col-platform"><span class="swt-badge swt-badge-yes">Да</span></div>
+            <div class="swt-cell swt-col-profit"><span class="swt-badge swt-badge-cost">Затраты ↓</span><span class="swt-badge swt-badge-revenue">Выручка ↑</span></div>
+            <div class="swt-cell swt-col-horizon"><span class="swt-badge swt-badge-horizon">Долгосрочный</span></div>
+            <div class="swt-cell swt-col-metric">
+              <span class="swt-metric">Доля вертикалей на фичу</span>
+              <span class="swt-metric">Совокупный бизнес-эффект фичи</span>
+              <span class="swt-metric">TTM подключения вертикали</span>
+            </div>
+          </div>
+          <div class="swt-row">
+            <div class="swt-cell swt-col-pct swt-pct swt-pct-vertical">30%</div>
+            <div class="swt-cell swt-col-name swt-stream">Бизнес-задачи</div>
+            <div class="swt-cell swt-col-platform"><span class="swt-badge swt-badge-no">Нет</span></div>
+            <div class="swt-cell swt-col-profit"><span class="swt-badge swt-badge-revenue">Выручка ↑</span></div>
+            <div class="swt-cell swt-col-horizon"><span class="swt-badge swt-badge-short">Краткосрочный</span></div>
+            <div class="swt-cell swt-col-metric">
+              <span class="swt-metric">ROI на задачу</span>
+              <span class="swt-metric">Доля задач, перешедших в платформенный свимлайн</span>
+              <span class="swt-metric">Совокупный бизнес-эффект задач</span>
+            </div>
+          </div>
+          <div class="swt-row">
+            <div class="swt-cell swt-col-pct swt-pct swt-pct-tech">10%</div>
+            <div class="swt-cell swt-col-name swt-stream">Техдолг</div>
+            <div class="swt-cell swt-col-platform"><span class="swt-badge swt-badge-yes">Да</span></div>
+            <div class="swt-cell swt-col-profit"><span class="swt-badge swt-badge-short">Упущенная выручка</span></div>
+            <div class="swt-cell swt-col-horizon"><span class="swt-badge swt-badge-horizon">Долгосрочный</span></div>
+            <div class="swt-cell swt-col-metric">
+              <span class="swt-metric">Uptime</span>
+              <span class="swt-metric">Упущенная выручка</span>
+            </div>
+          </div>
+          <div class="swt-row">
+            <div class="swt-cell swt-col-pct swt-pct swt-pct-discovery">10%</div>
+            <div class="swt-cell swt-col-name swt-stream">Дискавери</div>
+            <div class="swt-cell swt-col-platform"><span class="swt-badge swt-badge-yes">Да</span></div>
+            <div class="swt-cell swt-col-profit"><span class="swt-badge swt-badge-revenue">Выручка ↑</span></div>
+            <div class="swt-cell swt-col-horizon"><span class="swt-badge swt-badge-horizon">Долгосрочный</span></div>
+            <div class="swt-cell swt-col-metric">
+              <span class="swt-metric">Среднее время проверки гипотезы</span>
+              <span class="swt-metric">Гипотез / мес. и кв.</span>
+              <span class="swt-metric">Бизнес-эффект от масштабирования гипотез / мес. и кв.</span>
+            </div>
+          </div>
+        </div>
+        <div style="font-size: 0.78em; color: var(--text-muted); margin-top: 1.2vh;">
+          Цифры 50/30/10/10 — ориентир. Выравниваются по фактическим задачам и договорённостям квартала
+        </div>
+      </section>
+
+      <!-- 15: Кейс 2 — базовая формула -->
+      <section class="slide-light" style="justify-content: center;">
+        <div class="slide-header">
+          <h2 class="slide-title">Приоритизация <em class="serif-italic">внутри свимлайнов</em></h2>
+        </div>
+        <div class="criteria-cols">
+          <div class="criteria-col">
+            <div class="criteria-header">Базовые</div>
+            <ul class="criteria-list">
+              <li><strong>Ценность для бизнеса</strong> — выручка или экономия</li>
+              <li><strong>Стоимость разработки</strong> в человеко-часах</li>
+            </ul>
+          </div>
+          <div class="criteria-col">
+            <div class="criteria-header">Дополнительные</div>
+            <ul class="criteria-list">
+              <li><strong>Зависимости от других команд</strong> — зафиксированы ли сроки, есть ли срок готовности нашей задачи</li>
+              <li><strong>Стоимость задержки</strong> — привязка к сезонности, событию</li>
+              <li><strong>Обязательства компании</strong> — есть ли внешние обязательства; жёсткий дедлайн</li>
+            </ul>
+          </div>
+        </div>
+        <div class="formula-hero" style="margin-top: 2vh;">
+          <div class="formula-roi formula-roi-compact">
+            <span class="formula-name">ROI</span>
+            <span class="formula-equals">=</span>
+            <div class="formula-fraction">
+              <div class="formula-numerator">Ценность в рублях</div>
+              <div class="formula-denominator">Оценка разработки в чел-час</div>
+            </div>
+            <span class="formula-caption">Показывает, сколько бизнес-ценности приносит 1 час разработки</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 15б: Кейс 2 — единый процесс от тикета до запуска -->
+      <section class="slide-light process-slide" style="justify-content: center;">
+        <div class="slide-header">
+          <h2 class="slide-title">Процесс планирования на квартал</h2>
+        </div>
+        <div class="process-split-layout">
+          <div class="process-top-chain">
+            <div class="process-step process-step-sm">
+              <div class="process-step-num">01</div>
+              <div class="process-step-title">Заведение задач по форме</div>
+              <div class="process-step-desc">Бизнес-цель, проблема, метрика, эффект ₽, переиспользуемость, зависимости, дедлайн, ограничения</div>
+            </div>
+            <div class="process-arrow">→</div>
+            <div class="process-step process-step-sm">
+              <div class="process-step-num">02</div>
+              <div class="process-step-title">Бизнес-груминг</div>
+              <div class="process-step-desc">Дозаполняем поля совместно с продактом, уточняем контекст и допущения, собираем предварительную оценку разработки</div>
+            </div>
+            <div class="process-arrow">→</div>
+            <div class="process-step process-step-sm">
+              <div class="process-step-num">03</div>
+              <div class="process-step-title">Формирование бэклога на квартал</div>
+              <div class="process-step-desc">Задачи распределяются согласно приоритетам</div>
+            </div>
+          </div>
+
+          <div class="slide-title" style="margin-top: 3vh; margin-bottom: 3vh;">Работа над задачами внутри квартала</div>
+
+          <div class="process-top-chain" style="gap: 0.2em;">
+            <div class="process-step process-step-sm">
+              <div class="process-step-num">04</div>
+              <div class="process-step-title">Продуктовая проработка задач</div>
+              <div class="process-step-desc">Прорабатываем сценарии, дизайн, аналитику</div>
+            </div>
+            <div class="process-arrow">→</div>
+            <div class="process-step process-step-sm">
+              <div class="process-step-num">05</div>
+              <div class="process-step-title">Системный анализ</div>
+              <div class="process-step-desc">Формируем схему взаимодействий на уровне архитектуры</div>
+            </div>
+            <div class="process-arrow">→</div>
+            <div class="process-step process-step-sm" style="align-self: center;">
+              <div class="process-step-num">06</div>
+              <div class="process-step-title">Разработка и релиз</div>
+              <div class="process-step-desc">Пишем код, релизим</div>
+            </div>
+            <div class="process-arrow">→</div>
+            <div class="process-step process-step-sm" style="padding-top: 0.7vh; padding-bottom: 0.7vh;">
+              <div class="process-step-num">07</div>
+              <div class="process-step-title">Анализ метрик, планирование следующих итераций</div>
+              <div class="process-step-desc">Анализируем результат, формируем гипотезы улучшений</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 16: Кейс 2 — сравниваем по 5 критериям -->
+      <section class="slide-light slide-table">
+        <div class="slide-header">
+          <h2 class="slide-title">Приоритизируем <em class="serif-italic">задачи кейса</em></h2>
+        </div>
+        <div class="eval-table-wrap">
+          <table class="eval-table">
+            <thead>
+              <tr>
+                <th class="eval-th-corner"></th>
+                <th>SEO кросс-ссылки</th>
+                <th>Акция «500 тыс. руб.»</th>
+                <th>Система спам-нагрузки</th>
+                <th>Техдолг CRM</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th class="eval-row-label">Решение</th>
+                <td><span class="d-take">✓ Берём</span></td>
+                <td><span class="d-take">✓ Берём</span></td>
+                <td><span class="d-take">✓ Берём</span></td>
+                <td><span class="d-skip">— Откладываем</span></td>
+              </tr>
+              <tr>
+                <th class="eval-row-label">Свимлайн</th>
+                <td><span class="swlabel swlabel-platform">Платформенные</span></td>
+                <td><span class="swlabel swlabel-biz">Бизнес-задачи</span></td>
+                <td><span class="swlabel swlabel-platform">Платформенные</span></td>
+                <td><span class="swlabel swlabel-tech">Техдолг</span></td>
+              </tr>
+              <tr>
+                <th class="eval-row-label">Формула эффекта</th>
+                <td class="effect-formula-cell">Прогноз трафика от SEO × конверсия в регистрацию из канала SEO × выручка с нового пользователя</td>
+                <td class="effect-formula-cell">Прогноз кол-ва продаж × стоимость 1 продажи − стоимость призов</td>
+                <td class="effect-formula-cell">Среднее кол-во отписок/мес за 6 мес × средняя выручка с 1 пользователя</td>
+                <td class="effect-formula-cell effect-formula-cell--muted">Человеко-часы, потерянные из-за «грязного» кода × стоимость 1 чел-часа</td>
+              </tr>
+              <tr>
+                <th class="eval-row-label">Размер</th>
+                <td>XS · ~10 ч-ч</td>
+                <td>M · ~30 ч-ч</td>
+                <td>L · ~40 ч-ч</td>
+                <td>M · ~30 ч-ч</td>
+              </tr>
+              <tr>
+                <th class="eval-row-label">Горизонт эффекта</th>
+                <td>Долгосрочный</td>
+                <td>Краткосрочный</td>
+                <td>Среднесрочный</td>
+                <td class="cell-warn">Нет прямого эффекта</td>
+              </tr>
+              <tr>
+                <th class="eval-row-label">Кому полезна</th>
+                <td class="cell-good">Всем вертикалям</td>
+                <td>Одной вертикали</td>
+                <td class="cell-good">Всем вертикалям</td>
+                <td class="cell-warn">Только разработке</td>
+              </tr>
+              <tr>
+                <th class="eval-row-label">Переиспользуемость</th>
+                <td class="cell-good">Высокая (селф-сервис)</td>
+                <td>Нет</td>
+                <td class="cell-good">Высокая (единое решение)</td>
+                <td class="cell-warn">Нет</td>
+              </tr>
+              <tr>
+                <th class="eval-row-label">Дедлайн</th>
+                <td>Нет</td>
+                <td class="cell-key">Жёсткий</td>
+                <td>Нет</td>
+                <td>Нет</td>
+              </tr>
+              <tr>
+                <th class="eval-row-label">Зависимости от других команд</th>
+                <td>Нет</td>
+                <td>Нет</td>
+                <td>Нет</td>
+                <td>Нет</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+
+
+      <!-- 19: Повторяем титульный слайд -->
+      <section class="slide-dark slide-cover" data-background-color="#001A3D">
+        <div class="cover-grid-bg"></div>
+        <div class="cover-content">
+          <h1 class="cover-title">
+            Тестовое задание · <em class="serif-italic">продакт МХ</em>
+          </h1>
+          <div class="cover-name">Виктория Мамаева</div>
+        </div>
+      </section>
+
+      <!-- 20: Как выглядит приоритизация внутри свимлайнов -->
+      <section class="slide-light">
+        <div class="slide-header">
+          <h2 class="slide-title">Как выглядит <em class="serif-italic">приоритизация внутри свимлайнов</em></h2>
+        </div>
+        <div class="steps-flow steps-flow-4">
+          <div class="step-node">
+            <div class="step-num">01</div>
+            <div class="step-title">Свимлайн</div>
+            <div class="step-desc">Единичная / платформенная / техдолг / дискавери — определяет ёмкость ресурса</div>
+          </div>
+          <div class="step-connector"></div>
+          <div class="step-node">
+            <div class="step-num">02</div>
+            <div class="step-title">ROI</div>
+            <div class="step-desc">Ценность ₽ / стоимость ч-ч. Продуктовые метрики выводим в деньги</div>
+          </div>
+          <div class="step-connector"></div>
+          <div class="step-node">
+            <div class="step-num">03</div>
+            <div class="step-title">Ранжируем</div>
+            <div class="step-desc">По ROI от высокого к низкому. Дедлайн / обязательства поднимают вверх</div>
+          </div>
+          <div class="step-connector"></div>
+          <div class="step-node step-node-accent">
+            <div class="step-num">04</div>
+            <div class="step-title">Сверяем с ресурсом</div>
+            <div class="step-desc">Не влезает — режем. Свободно — перекидываем в нагруженный свимлайн</div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- Libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+
+  <!-- Charts -->
+  <script src="js/charts/metrics-tree.js?v=2"></script>
+  <script src="js/charts/funnel.js?v=2"></script>
+  <script src="js/animations/flow-stagger.js?v=2"></script>
+
+  <!-- Init Reveal -->
+  <script src="js/init.js?v=2"></script>
+</body>
+</html>

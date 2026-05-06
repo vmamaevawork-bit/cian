@@ -1,0 +1,421 @@
+/* =============================================================
+   ЦИАН × Perplexity — base theme overrides
+   ============================================================= */
+
+:root {
+  /* Brand */
+  --cian-blue:        #0468FF;
+  --cian-blue-dark:   #0353CC;
+  --cian-blue-soft:   #E5EFFF;
+
+  /* Surface */
+  --navy-deep:        #001A3D;
+  --navy-soft:        #0A2540;
+  --white:            #FFFFFF;
+  --off-white:        #F9FBFF;
+  --border:           #E1E5EB;
+
+  /* Text */
+  --text-strong:      #0A2540;
+  --text-body:        #2D3748;
+  --text-muted:       #6B7785;
+  --text-on-dark:     #FFFFFF;
+  --text-on-dark-mut: rgba(255,255,255,0.66);
+
+  /* Accents */
+  --cyan:             #00D9FF;
+  --green:            #10B981;
+  --green-soft:       #DCFCE7;
+  --amber:            #F59E0B;
+  --amber-soft:       #FEF3C7;
+  --red:              #EF4444;
+  --red-soft:         #FEE2E2;
+
+  /* Type */
+  --font-sans:   'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif:  'Instrument Serif', Georgia, serif;
+  --font-mono:   'JetBrains Mono', 'SF Mono', monospace;
+
+  /* Reveal overrides */
+  --r-background-color:   var(--off-white);
+  --r-main-font:          var(--font-sans);
+  --r-main-font-size:     17px;
+  --r-main-color:         var(--text-body);
+  --r-heading-font:       var(--font-sans);
+  --r-heading-color:      var(--text-strong);
+  --r-heading-font-weight: 700;
+  --r-link-color:         var(--cian-blue);
+  --r-selection-color:    var(--white);
+  --r-selection-background-color: var(--cian-blue);
+}
+
+html, body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.reveal {
+  font-family: var(--font-sans);
+}
+
+/* Удаляем дефолтные uppercase заголовков reveal */
+.reveal h1, .reveal h2, .reveal h3, .reveal h4 {
+  text-transform: none;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+
+.reveal section {
+  text-align: left;
+  height: 100%;
+}
+
+/* =============================================================
+   Light vs Dark slide systems
+   ============================================================= */
+
+.reveal .slide-light {
+  background: var(--off-white);
+  color: var(--text-body);
+  padding: 5vh 3vw 1.8vh;
+  display: flex !important;
+  flex-direction: column;
+  justify-content: flex-start;
+  box-sizing: border-box;
+}
+
+.reveal .slide-dark {
+  background: var(--navy-deep);
+  color: var(--text-on-dark);
+  padding: 2vh 3.5vw;
+  display: flex !important;
+  flex-direction: column;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.reveal .slides section {
+  height: 100%;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.reveal .slide-dark h1,
+.reveal .slide-dark h2,
+.reveal .slide-dark h3 {
+  color: var(--text-on-dark);
+}
+
+/* =============================================================
+   Italic serif accent — главная типографическая фишка
+   ============================================================= */
+
+.serif-italic {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+/* =============================================================
+   Slide header / typography utilities
+   ============================================================= */
+
+.reveal .eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.72em;
+  font-weight: 600;
+  color: var(--cian-blue);
+  margin-bottom: 0.25em;
+}
+
+.reveal .slide-header {
+  margin-bottom: 3vh;
+  flex: 0 0 auto;
+}
+
+.reveal .slide-title {
+  font-size: clamp(20px, 2.5vw, 36px);
+  font-weight: 700;
+  color: var(--text-strong);
+  margin: 0;
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+}
+
+.reveal .slide-title em.serif-italic,
+.reveal .divider-title em.serif-italic {
+  color: var(--text-strong);
+  font-weight: inherit;
+  font-family: inherit;
+  font-style: normal;
+}
+
+.reveal .cover-title em.serif-italic {
+  color: var(--cyan);
+  font-weight: inherit;
+  font-family: inherit;
+  font-style: normal;
+}
+
+.reveal .slide-dark .slide-title,
+.reveal .slide-dark .slide-title em.serif-italic {
+  color: var(--text-on-dark);
+}
+
+.reveal .slide-dark .divider-title,
+.reveal .slide-dark .divider-title em.serif-italic {
+  color: var(--text-on-dark);
+}
+
+.muted {
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.reveal .slide-footnote {
+  margin-top: 1vh;
+  padding: 0.7em 1.2em;
+  background: var(--cian-blue-soft);
+  border-left: 3px solid var(--cian-blue);
+  border-radius: 4px;
+  font-size: 0.92em;
+  color: var(--text-strong);
+  line-height: 1.5;
+}
+
+.reveal .slide-footnote strong {
+  color: var(--cian-blue);
+}
+
+/* =============================================================
+   Cover / Divider — dark hero slides
+   ============================================================= */
+
+.cover-grid-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at top right, rgba(4, 104, 255, 0.35), transparent 60%),
+    radial-gradient(ellipse at bottom left, rgba(0, 217, 255, 0.12), transparent 50%),
+    linear-gradient(135deg, #001225 0%, #001A3D 50%, #002B5C 100%);
+  z-index: 0;
+}
+
+.cover-grid-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+  background-size: 64px 64px;
+  background-position: -1px -1px;
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+}
+
+.cover-content,
+.divider-content,
+.ask-content,
+.thanks-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  justify-content: center;
+}
+
+/* Cover specific */
+
+.cover-eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  font-size: 0.8em;
+  font-weight: 600;
+  color: var(--cyan);
+  margin-bottom: 1.2em;
+}
+
+.cover-title {
+  font-size: clamp(28px, 4vw, 58px);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+  margin: 0 0 0.7em 0;
+  color: var(--text-on-dark);
+}
+
+.cover-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6em;
+  margin-top: 1em;
+  max-width: 720px;
+}
+
+.cover-meta-row {
+  display: flex;
+  align-items: baseline;
+  gap: 1.5em;
+  padding: 0.3em 0;
+  font-size: 0.95em;
+}
+
+.cover-meta-row:last-child {}
+
+.cover-meta-label {
+  flex: 0 0 140px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.7em;
+  color: var(--text-on-dark-mut);
+  font-weight: 600;
+}
+
+.cover-meta-value {
+  flex: 1;
+  font-weight: 500;
+  color: var(--text-on-dark);
+  font-size: 1.15em;
+}
+
+.cover-meta-value em.serif-italic {
+  color: var(--cyan);
+  font-weight: 400;
+  font-size: 1.05em;
+}
+
+.cover-name {
+  margin-top: 0.6em;
+  font-size: clamp(16px, 2vw, 26px);
+  font-weight: 400;
+  color: var(--text-on-dark-mut);
+  letter-spacing: 0.01em;
+}
+
+/* Divider */
+
+.divider-num {
+  font-family: var(--font-mono);
+  font-size: clamp(56px, 8vw, 110px);
+  font-weight: 200;
+  line-height: 0.85;
+  color: rgba(255,255,255,0.08);
+  margin-bottom: -0.05em;
+  letter-spacing: -0.05em;
+}
+
+.divider-label {
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  font-size: 0.78em;
+  font-weight: 600;
+  color: var(--cyan);
+  margin-bottom: 0.5em;
+}
+
+.divider-title {
+  font-size: clamp(24px, 3.6vw, 48px);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  margin: 0 0 0.6em 0;
+}
+
+.divider-sub {
+  font-size: 0.95em;
+  color: var(--text-on-dark-mut);
+  font-weight: 400;
+  max-width: 800px;
+  line-height: 1.4;
+}
+
+/* Thanks slide */
+
+.thanks-title {
+  font-size: clamp(40px, 6vw, 88px);
+  font-weight: 400;
+  line-height: 0.9;
+  margin: 0;
+  color: var(--cyan);
+}
+
+.thanks-sub {
+  font-size: 1.25em;
+  color: var(--text-on-dark-mut);
+  margin-top: 0.4em;
+  max-width: 700px;
+}
+
+.thanks-contacts {
+  margin-top: 1.5vh;
+  padding-top: 1.5vh;
+  border-top: 1px solid rgba(255,255,255,0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 0.6em;
+}
+
+.thanks-name {
+  font-size: 1.4em;
+  font-weight: 600;
+}
+
+.thanks-contact-row {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  font-size: 1.1em;
+  color: var(--text-on-dark-mut);
+}
+
+.thanks-contact {
+  color: var(--text-on-dark);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255,255,255,0.3);
+  padding-bottom: 2px;
+  transition: border-color 0.2s;
+}
+
+.thanks-contact:hover {
+  border-bottom-color: var(--cyan);
+}
+
+.thanks-divider {
+  opacity: 0.4;
+}
+
+/* =============================================================
+   Reveal controls / progress bar — синие в стиле бренда
+   ============================================================= */
+
+.reveal .controls {
+  color: var(--cian-blue);
+}
+
+.reveal .progress {
+  color: var(--cian-blue);
+  height: 3px;
+}
+
+.reveal .progress span {
+  background: var(--cian-blue);
+}
+
+.reveal .slide-dark + .reveal .controls {
+  color: var(--text-on-dark);
+}
+
+/* Numbers / pagination */
+.reveal .slide-number {
+  font-family: var(--font-mono);
+  font-size: 0.7em;
+  color: var(--text-muted);
+  background: transparent;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+}
